@@ -11,6 +11,7 @@ import {
   badgeForStatus,
   statusFor,
   toast,
+  animateCounters,
 } from "../../js/shared.js";
 
 import {
@@ -146,7 +147,7 @@ function renderStats() {
   ]
     .map(
       ([label, value, hint], idx) => `
-    <div class="glass stat-card">
+    <div class="glass stat-card glass-card-hover">
       <div class="stat-label">${label}</div>
       <div class="stat-value ${
         idx === 1
@@ -162,6 +163,7 @@ function renderStats() {
   `,
     )
     .join("");
+  animateCounters(statsContainer);
 }
 
 function populateCategories() {

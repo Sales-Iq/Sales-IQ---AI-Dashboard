@@ -1,24 +1,37 @@
-.admin-accent {
+.admin-accent,
+.sales-accent {
   background: linear-gradient(
     135deg,
     rgba(14, 165, 233, 0.18),
     rgba(139, 92, 246, 0.16)
   );
 }
-.admin-panel-title {
+.admin-panel-title,
+.sales-panel-title {
   font-weight: 900;
   letter-spacing: -0.04em;
 }
-.admin-glow {
+.admin-glow,
+.sales-glow {
   box-shadow:
     0 0 40px rgba(56, 189, 248, 0.18),
     0 24px 70px rgba(0, 0, 0, 0.32);
 }
-body[data-role="admin"] .page-title {
+body[data-role="admin"] .page-title,
+body[data-role="sales"] .page-title {
   text-shadow: 0 18px 60px rgba(56, 189, 248, 0.18);
 }
-body[data-role="admin"] .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6);
+body[data-role="admin"] .btn-primary,
+body[data-role="sales"] .btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+}
+
+.light body[data-role="admin"] .btn-primary,
+.light body[data-role="sales"] .btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3) !important;
 }
 /* Product table with manufacture and expiry dates */
 body[data-active="products"] #productsTable {
@@ -225,9 +238,11 @@ body[data-active] .textarea::placeholder {
 #notificationsTable table,
 #notificationsList table,
 #recentSales table,
+#staffRecentSales table,
 #leastProducts table,
 #mySalesTable table,
-#stockTable table {
+#stockTable table,
+#stockViewTable table {
   width: 100%;
   background: transparent !important;
 }
@@ -244,9 +259,11 @@ body[data-active] .textarea::placeholder {
 #notificationsTable th,
 #notificationsList th,
 #recentSales th,
+#staffRecentSales th,
 #leastProducts th,
 #mySalesTable th,
-#stockTable th {
+#stockTable th,
+#stockViewTable th {
   background: rgba(11, 20, 39, 0.75) !important;
   color: #93c5fd !important;
   font-size: 0.78rem !important;
@@ -269,9 +286,11 @@ body[data-active] .textarea::placeholder {
 #notificationsTable td,
 #notificationsList td,
 #recentSales td,
+#staffRecentSales td,
 #leastProducts td,
 #mySalesTable td,
-#stockTable td {
+#stockTable td,
+#stockViewTable td {
   border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
   padding: 1rem !important;
   white-space: nowrap !important;
@@ -290,9 +309,11 @@ body[data-active] .textarea::placeholder {
 #notificationsTable tr:hover td,
 #notificationsList tr:hover td,
 #recentSales tr:hover td,
+#staffRecentSales tr:hover td,
 #leastProducts tr:hover td,
 #mySalesTable tr:hover td,
-#stockTable tr:hover td {
+#stockTable tr:hover td,
+#stockViewTable tr:hover td {
   background: rgba(56, 189, 248, 0.06) !important;
 }
 
@@ -401,9 +422,11 @@ body[data-active].light .textarea {
 .light #notificationsTable th,
 .light #notificationsList th,
 .light #recentSales th,
+.light #staffRecentSales th,
 .light #leastProducts th,
 .light #mySalesTable th,
-.light #stockTable th {
+.light #stockTable th,
+.light #stockViewTable th {
   background: rgba(241, 245, 249, 0.85) !important;
   color: #2563eb !important;
   border-bottom-color: rgba(15, 23, 42, 0.08) !important;
@@ -421,9 +444,11 @@ body[data-active].light .textarea {
 .light #notificationsTable td,
 .light #notificationsList td,
 .light #recentSales td,
+.light #staffRecentSales td,
 .light #leastProducts td,
 .light #mySalesTable td,
-.light #stockTable td {
+.light #stockTable td,
+.light #stockViewTable td {
   color: #1e293b !important;
   border-bottom-color: rgba(15, 23, 42, 0.08) !important;
 }
@@ -440,9 +465,11 @@ body[data-active].light .textarea {
 .light #notificationsTable tr:hover td,
 .light #notificationsList tr:hover td,
 .light #recentSales tr:hover td,
+.light #staffRecentSales tr:hover td,
 .light #leastProducts tr:hover td,
 .light #mySalesTable tr:hover td,
-.light #stockTable tr:hover td {
+.light #stockTable tr:hover td,
+.light #stockViewTable tr:hover td {
   background: rgba(14, 165, 233, 0.06) !important;
 }
 
@@ -1076,21 +1103,27 @@ body.dashboard-edit-mode .tile-edit-bar {
 }
 
 /* 6. Recent Sales Tile (Bottom Left) */
-.light #recentSalesTile {
+.light #recentSalesTile,
+.light #staffRecentSalesTile,
+.light #staffStockTile,
+.light #staffChartTile {
   background: rgba(255, 255, 255, 0.92) !important;
 }
 
-.light #recentSales table {
+.light #recentSales table,
+.light #staffRecentSales table {
   color: #0f172a;
 }
 
-.light #recentSales th {
+.light #recentSales th,
+.light #staffRecentSales th {
   background: rgba(241, 245, 249, 0.85);
   color: #1e40af;
   font-weight: 800;
 }
 
-.light #recentSales td {
+.light #recentSales td,
+.light #staffRecentSales td {
   color: #1e293b;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   font-weight: 500;

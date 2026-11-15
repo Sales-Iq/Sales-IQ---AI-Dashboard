@@ -306,6 +306,9 @@ function renderChart(mine) {
     rangeTextEl.innerHTML = `${labelPrefix}: <b>${startTxt}</b> to <b>${endTxt}</b> • Total: <b class="text-emerald-400">${money(totalPeriodSales, getCurrency(), false)}</b> (${totalPeriodOrders} ${totalPeriodOrders === 1 ? "order" : "orders"})`;
   }
 
+  const isLight =
+    document.body.classList.contains("light") || getTheme() === "light";
+
   makeChart(
     $("#staffChart"),
     "line",
@@ -317,9 +320,11 @@ function renderChart(mine) {
           data: chartData,
           tension: 0.35,
           fill: true,
-          borderColor: "#22c55e",
-          backgroundColor: "rgba(34,197,94,.20)",
-          pointBackgroundColor: "#22c55e",
+          borderColor: isLight ? "#2563eb" : "#38bdf8",
+          backgroundColor: isLight
+            ? "rgba(37,99,235,.18)"
+            : "rgba(56,189,248,.22)",
+          pointBackgroundColor: isLight ? "#2563eb" : "#38bdf8",
         },
       ],
     },

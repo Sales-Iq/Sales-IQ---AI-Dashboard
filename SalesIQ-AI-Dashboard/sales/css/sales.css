@@ -1,8 +1,32 @@
-.sales-accent { background:linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(96, 165, 250, 0.16)); }
-.sales-panel-title { font-weight:900; letter-spacing:-.04em; }
-.sales-glow { box-shadow:0 0 40px rgba(59, 130, 246, 0.16), 0 24px 70px rgba(0,0,0,.32); }
-body[data-role="sales"] .page-title { text-shadow:0 18px 60px rgba(59, 130, 246, 0.16); }
-body[data-role="sales"] .btn-primary { background:linear-gradient(135deg, #3b82f6, #2563eb); }
+.sales-accent {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.18),
+    rgba(139, 92, 246, 0.16)
+  );
+}
+.sales-panel-title {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.sales-glow {
+  box-shadow:
+    0 0 40px rgba(56, 189, 248, 0.18),
+    0 24px 70px rgba(0, 0, 0, 0.32);
+}
+body[data-role="sales"] .page-title {
+  text-shadow: 0 18px 60px rgba(56, 189, 248, 0.18);
+}
+body[data-role="sales"] .btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6) !important;
+  color: #ffffff !important;
+}
+
+.light body[data-role="sales"] .btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3) !important;
+}
 
 /* ============================================================
    Dashboard Chart Custom Date Controls
@@ -64,22 +88,22 @@ body[data-role="sales"] .btn-primary { background:linear-gradient(135deg, #3b82f
 }
 
 .chart-date-input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
 .chart-reset-btn {
   white-space: nowrap !important;
   flex-shrink: 0 !important;
-  border: 1px solid rgba(59, 130, 246, 0.35) !important;
-  color: #3b82f6 !important;
-  background: rgba(59, 130, 246, 0.12) !important;
+  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  color: #38bdf8 !important;
+  background: rgba(14, 165, 233, 0.12) !important;
   transition: all 0.2s ease !important;
 }
 
 .chart-reset-btn:hover {
-  background: rgba(59, 130, 246, 0.25) !important;
-  border-color: #3b82f6 !important;
+  background: rgba(14, 165, 233, 0.25) !important;
+  border-color: #38bdf8 !important;
   color: #ffffff !important;
 }
 
@@ -515,23 +539,23 @@ body.dashboard-edit-mode .tile-edit-bar {
   border-color: #38bdf8;
 }
 
-.light .dashboard-tile {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+.light .dashboard-tile,
+.light #staffChartTile,
+.light #staffRecentSalesTile,
+.light #staffStockTile {
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(246, 248, 250, 0.72) 100%) !important;
+  border: none !important;
   box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.05),
-    0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 8px 24px -6px rgba(15, 23, 42, 0.05) !important;
 }
 
 .light .dashboard-tile h3 {
   color: #0f172a !important;
   font-weight: 800;
-}
-
-.light #staffChartTile,
-.light #staffRecentSalesTile,
-.light #staffStockTile {
-  background: rgba(255, 255, 255, 0.9) !important;
 }
 
 .light #staffChartRangeText {

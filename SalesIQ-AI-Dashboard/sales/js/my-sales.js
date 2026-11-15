@@ -10,6 +10,7 @@ import {
   toCSV,
   hideSkeletonLoader,
   toLocalYMD,
+  animateCounters,
 } from "../../js/shared.js";
 const { profile } = await requireAuth(["Sales Staff"]);
 initAppShell("sales", "my-sales", profile);
@@ -71,9 +72,10 @@ function render() {
   ]
     .map(
       (x) =>
-        `<div class="glass stat-card"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div><div class="stat-hint">${x[2]}</div></div>`,
+        `<div class="glass stat-card glass-card-hover"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div><div class="stat-hint">${x[2]}</div></div>`,
     )
     .join("");
+  animateCounters(statsEl);
   tbl.innerHTML = r.length
     ? `<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Product</th><th>Qty</th><th>Total</th><th>Payment</th><th>Date</th></tr></thead><tbody>${r.map((s) => `<tr><td>${s.invoiceNumber}</td><td>${s.productName}</td><td>${s.quantity}</td><td>${money(s.totalAmount)}</td><td>${s.paymentMethod}</td><td>${dateText(s.createdAt)}</td></tr>`).join("")}</tbody></table></div>`
     : emptyState("No sales found", "Your sales will appear here.");
