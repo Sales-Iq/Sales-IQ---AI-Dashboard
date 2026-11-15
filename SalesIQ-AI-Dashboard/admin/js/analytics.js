@@ -17,7 +17,6 @@ import {
   toast,
   getTheme,
   animateCounters,
-  initLiquidTabs,
   syncChartThemeColors,
 } from "../../js/shared.js";
 
@@ -1339,12 +1338,10 @@ function initTimelineControls() {
   const resetBtn = $("#resetAnalyticsDate");
   const granEl = $("#timelineGranularity");
 
-  let timelinePill = null;
   if (container) {
-    timelinePill = initLiquidTabs(container, {
-      itemSelector: ".timeframe-tab",
-      activeClass: "btn-primary",
-    });
+    // Clean up any stale liquid-tabs class or floating pills
+    container.classList.remove("has-liquid-tabs");
+    container.querySelectorAll(".tab-liquid-pill").forEach((p) => p.remove());
 
     container.addEventListener("click", (e) => {
       const btn = e.target.closest(".timeframe-tab");
@@ -1364,7 +1361,6 @@ function initTimelineControls() {
         }
       });
 
-      timelinePill?.sync();
       syncDateInputValues();
       renderAnalytics(true);
     });
@@ -1382,7 +1378,6 @@ function initTimelineControls() {
           "btn btn-xs px-2.5 py-1.5 rounded-lg timeframe-tab btn-ghost font-medium";
       });
 
-      timelinePill?.sync();
       renderAnalytics(true);
     }
   };
@@ -1407,7 +1402,6 @@ function initTimelineControls() {
         }
       });
 
-      timelinePill?.sync();
       renderAnalytics(true);
       toast("Timeline reset to All Time", "ok");
     });

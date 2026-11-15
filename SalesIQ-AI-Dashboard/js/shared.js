@@ -1385,130 +1385,13 @@ if (typeof window !== "undefined") {
 }
 
 export function initLiquidTabs(container, options = {}) {
-  if (!container) return;
-  const itemSelector = options.itemSelector || ".timeframe-tab";
-  const activeClass = options.activeClass || "btn-primary";
-
-  let pill = container.querySelector(".tab-liquid-pill");
-  if (!pill) {
-    pill = document.createElement("div");
-    pill.className = "tab-liquid-pill";
-    pill.setAttribute("aria-hidden", "true");
-    container.prepend(pill);
+  if (container) {
+    container.classList.remove("has-liquid-tabs");
+    container.querySelectorAll(".tab-liquid-pill").forEach((p) => p.remove());
   }
-
-  container.classList.add("has-liquid-tabs");
-  container.style.position = "relative";
-  container.style.isolation = "isolate";
-
-  const tabs = Array.from(container.querySelectorAll(itemSelector));
-  if (!tabs.length) return;
-
-  function getCoords(el) {
-    if (!el) return { top: 0, left: 0, width: 0, height: 0, right: 0 };
-    const pRect = container.getBoundingClientRect();
-    const eRect = el.getBoundingClientRect();
-    const top = Math.round(eRect.top - pRect.top);
-    const left = Math.round(eRect.left - pRect.left + container.scrollLeft);
-    const width = Math.round(eRect.width);
-    const height = Math.round(eRect.height);
-    const containerWidth = container.scrollWidth;
-    const right = Math.max(0, Math.round(containerWidth - (left + width)));
-    return { top, left, width, height, right, containerWidth };
-  }
-
-  function applyInstantCoords(coords) {
-    pill.style.transition = "none";
-    pill.style.left = `${coords.left}px`;
-    pill.style.right = "auto";
-    pill.style.width = `${coords.width}px`;
-    pill.style.top = `${coords.top}px`;
-    pill.style.height = `${coords.height}px`;
-    pill.style.opacity = "1";
-    pill.style.transform = "scale(1, 1)";
-  }
-
-  function animateTo(targetEl, fromCoordsOverride = null) {
-    if (!targetEl) return;
-    const toCoords = getCoords(targetEl);
-    const containerWidth = container.scrollWidth;
-
-    const fromLeft =
-      fromCoordsOverride?.left ??
-      (parseFloat(pill.style.left) || toCoords.left);
-    const fromWidth =
-      fromCoordsOverride?.width ??
-      (parseFloat(pill.style.width) || toCoords.width);
-    const fromRight =
-      fromCoordsOverride?.right ??
-      Math.max(0, containerWidth - (fromLeft + fromWidth));
-
-    const isRight = toCoords.left > fromLeft;
-    const isLeft = toCoords.left < fromLeft;
-
-    pill.style.transition = "none";
-    pill.style.width = "auto";
-    pill.style.left = `${fromLeft}px`;
-    pill.style.right = `${fromRight}px`;
-    pill.style.top = `${toCoords.top}px`;
-    pill.style.height = `${toCoords.height}px`;
-    pill.style.opacity = "1";
-    pill.style.transform = "scale(1, 0.95)";
-    void pill.offsetWidth;
-
-    if (isRight) {
-      pill.style.transition =
-        "right 300ms cubic-bezier(0.16, 1, 0.3, 1), left 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms ease, opacity 200ms ease";
-    } else if (isLeft) {
-      pill.style.transition =
-        "left 300ms cubic-bezier(0.16, 1, 0.3, 1), right 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms ease, opacity 200ms ease";
-    } else {
-      pill.style.transition =
-        "left 320ms cubic-bezier(0.22, 1, 0.36, 1), right 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms ease, opacity 200ms ease";
-    }
-
-    pill.style.left = `${toCoords.left}px`;
-    pill.style.right = `${toCoords.right}px`;
-    pill.style.transform = "scale(1, 1)";
-
-    clearTimeout(pill._dockTimer);
-    pill._dockTimer = setTimeout(() => {
-      pill.style.transition = "none";
-      pill.style.width = `${toCoords.width}px`;
-      pill.style.right = "auto";
-      pill.classList.remove("is-docking");
-      void pill.offsetWidth;
-      pill.classList.add("is-docking");
-    }, 470);
-  }
-
-  let activeTab = tabs.find((t) => t.classList.contains(activeClass)) || tabs[0];
-  if (activeTab) {
-    applyInstantCoords(getCoords(activeTab));
-  }
-
-  container.addEventListener("click", (e) => {
-    const clickedTab = e.target.closest(itemSelector);
-    if (!clickedTab || clickedTab === activeTab) return;
-    const fromCoords = activeTab ? getCoords(activeTab) : null;
-    activeTab = clickedTab;
-    animateTo(clickedTab, fromCoords);
-  });
-
   return {
-    sync: () => {
-      const cur = tabs.find((t) => t.classList.contains(activeClass)) || tabs[0];
-      if (cur) {
-        activeTab = cur;
-        applyInstantCoords(getCoords(cur));
-      }
-    },
-    animateTo: (tabEl) => {
-      if (!tabEl) return;
-      const fromCoords = activeTab ? getCoords(activeTab) : null;
-      activeTab = tabEl;
-      animateTo(tabEl, fromCoords);
-    },
+    sync: () => {},
+    animateTo: () => {},
   };
 }
 

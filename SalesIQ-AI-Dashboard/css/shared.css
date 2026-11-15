@@ -903,71 +903,8 @@ img.profile-avatar {
   animation: navIconBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Horizontal tab liquid pill */
-.tab-liquid-pill {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: 10px;
-  background: linear-gradient(
-    135deg,
-    rgba(14, 165, 233, 0.65),
-    rgba(139, 92, 246, 0.62)
-  );
-  backdrop-filter: blur(14px) saturate(200%);
-  -webkit-backdrop-filter: blur(14px) saturate(200%);
-  box-shadow:
-    0 4px 16px rgba(56, 189, 248, 0.35),
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25),
-    inset 1.5px 0 3px 0 rgba(56, 189, 248, 0.3),
-    inset -1.5px 0 3px 0 rgba(217, 70, 239, 0.3);
-  opacity: 0;
-  transform-origin: center center;
-  will-change: left, right, width, transform, opacity;
-  overflow: hidden;
-}
-
-.tab-liquid-pill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    transparent 60%
-  );
-  pointer-events: none;
-}
-
-.light .tab-liquid-pill {
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.62), rgba(124, 58, 237, 0.58));
-  backdrop-filter: blur(14px) saturate(190%);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  box-shadow:
-    0 4px 14px rgba(2, 132, 199, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.55),
-    inset 0 1.5px 1px 0 #ffffff,
-    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.1);
-}
-
-.has-liquid-tabs .timeframe-tab {
-  position: relative;
-  z-index: 2;
-  transition: color 0.2s ease;
-}
-
-.has-liquid-tabs .timeframe-tab.btn-primary {
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #ffffff !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .nav-liquid-pill,
-  .tab-liquid-pill {
+  .nav-liquid-pill {
     transition: none !important;
     animation: none !important;
   }
