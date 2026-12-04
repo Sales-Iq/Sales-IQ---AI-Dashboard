@@ -146,6 +146,12 @@ body.light::before {
   z-index: 3;
 }
 
+/* Keep fixed sidebar 1.5px glass bevel rim locked above scrolling .sidebar-inner */
+.app-sidebar::before,
+.light .app-sidebar::before {
+  z-index: 4 !important;
+}
+
 /* Ambient Corner Glowing Orb */
 .glass::after,
 .glass-strong::after,

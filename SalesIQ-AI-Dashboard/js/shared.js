@@ -1434,38 +1434,40 @@ export function initAppShell(
     } else {
       sidebar.dataset.mounted = "true";
       sidebar.innerHTML = `
-        <div class="sidebar-logo">
-          <div class="flex items-center gap-2.5">
-            <div class="logo-mark">SIQ</div>
-            <div>
-              <div class="font-black text-xl tracking-tight">SalesIQ</div>
-              <div class="text-xs text-slate-400 font-bold">
-                ${workspaceLabel} Workspace
+        <div class="sidebar-inner">
+          <div class="sidebar-logo">
+            <div class="flex items-center gap-2.5">
+              <div class="logo-mark">SIQ</div>
+              <div>
+                <div class="font-black text-xl tracking-tight">SalesIQ</div>
+                <div class="text-xs text-slate-400 font-bold">
+                  ${workspaceLabel} Workspace
+                </div>
               </div>
             </div>
+            <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close menu">✕</button>
           </div>
-          <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close menu">✕</button>
-        </div>
-        <nav class="sidebar-nav">
-          <div class="nav-liquid-pill" aria-hidden="true"></div>
-          ${links
-            .map(
-              ([key, label, href, icon]) => `
-            <a class="nav-link ${active === key ? "active" : ""}" data-nav-key="${key}" href="${href}">
-              <span class="nav-icon">${icon}</span>
-              <span class="nav-label">${label}</span>
-            </a>
-          `,
-            )
-            .join("")}
-        </nav>
-        <div class="mt-4 p-3 glass rounded-2xl">
-          <div class="text-xs text-slate-400 font-bold">Logged in</div>
-          <div class="flex items-center gap-2 mt-1">
-            ${avatarHTML(profile)}
-            <div class="font-black truncate">${profile.name || profile.email || "User"}</div>
+          <nav class="sidebar-nav">
+            <div class="nav-liquid-pill" aria-hidden="true"></div>
+            ${links
+              .map(
+                ([key, label, href, icon]) => `
+              <a class="nav-link ${active === key ? "active" : ""}" data-nav-key="${key}" href="${href}">
+                <span class="nav-icon">${icon}</span>
+                <span class="nav-label">${label}</span>
+              </a>
+            `,
+              )
+              .join("")}
+          </nav>
+          <div class="mt-4 p-3 glass rounded-2xl">
+            <div class="text-xs text-slate-400 font-bold">Logged in</div>
+            <div class="flex items-center gap-2 mt-1 min-w-0">
+              ${avatarHTML(profile)}
+              <div class="font-black truncate min-w-0 flex-1">${profile.name || profile.email || "User"}</div>
+            </div>
+            <a href="../profile.html" class="text-sky-300 text-sm font-bold hover:underline">Open Profile</a>
           </div>
-          <a href="../profile.html" class="text-sky-300 text-sm font-bold hover:underline">Open Profile</a>
         </div>
       `;
 
